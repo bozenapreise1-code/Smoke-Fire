@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Buzzing Grilbārs | Rīga</title>
+
+    <meta name="description"
+          content="Buzzing Grilbārs Rīgas vecpilsētā. Ēdiens, dzērieni un lieliski vakari">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="header">
+
+        <nav class="navbar">
+
+            <a href="#" class="logo">
+                BUZZING<span>.</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#about">PAR MUMS</a>
+                <a href="#menu">ĒDIENKARTE</a>
+                <a href="#events">PASĀKUMI</a>
+                <a href="#contact">KONTAKTI</a>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Atvērt izvēlni">
+                <span>/</span>
+                <span>/</span>
+                <span>/</span>
+            </button>
+
+            <a href="#contact" class="nav-button">
+                REZERVĒ GALDIŅU
+            </a>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero" id="hero">
+
+            <div class="hero-content">
+
+                <p class="hero-label">
+                    RĪGA ・ GRILBĀRS
+                </p>
+
+                <h1>
+                    LABS ĒDIENS.
+                    <br>
+                    <span>LIELISKI VAKARI.</span>
+                </h1>
+                <p class="hero-description">
+                    Ēdiens, dzērieni un vakari,
+                    kurus gribas atkārtot.
+                </p>
+                <div class="hero-actions">
+
+                    <a href="#menu" class="primary-button">
+                        APSKATĪT ĒDIENKARTI
+                    </a>
+
+                    <a href="#about" class="secondary-button">
+                        PAR MUMS
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="hero-button">
+                <span>ĒDIENS ・ DZĒRIENI ・ ATMOSFĒRA</span>
+                <span> Kaļku iela 11, Rīga</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <section class="about-section" id="about">
+
+        <div class="about-content">
+
+            <div class="about-label">
+                PAR BUZZING
+            </div>
+
+            <h2>
+                VAIRĀK NEKĀ
+                <span>VIENKĀRŠI ĒDIENS.</span>
+            </h2>
+
+            <p>
+                Vieta, kur satiekas laba atmosfēra,
+                ēdiens un cilvēki. Atklāj Buzzing
+                un izbaudi savu vakaru Rīgas vecpilsētā.
+            </p>
+
+            <a href="#menu" class="about-button">
+                APSKATĪT ĒDIENKARTI →
+            </a>
+        </div>
+
+        <div class="about-decoration">
+            <span>BUZZING</span>
+            <p>RĪGA ・ VECPILSĒTA </p>
+        </div>
+
+    </section>
+
+    <section class="menu-section" id="menu">
+
+        <div class="menu-heading">
+            <span class="section-label">ATKLĀJ MŪSU PIEDĀVĀJUMU</span>
+
+            <h2>
+                GARŠA, KAS
+                <span>PALIEK ATMIŅĀ.</span>
+            </h2>
+
+            <p>
+                Izpēti mūsu ēdienu un dzērienu piedāvājumu.
+            </p>
+        </div>
+
+        <div class="menu-grid">
+
+            <div class="menu-card">
+                <span class="menu-number">01</span>
+                <h3>GRILS</h3>
+                <p>Grillēti ēdieni un īpašas garšas.</p>
+                <span class="menu-arrow">↗</span>
+            </div>
+
+            <div class="menu-card">
+                <span class="menu-number">02</span>
+                <h3>ĒDIENS</h3>
+                <p>Ēdieni, ko baudīt kopa ar draugiem</p>
+                <span class="menu-arrow">↗</span>
+            </div>
+
+            <div class="menu-card">
+                <span class="menu-number">03</span>
+                <h3>DZĒRIENI</h3>
+                <p>Dzērieni labam vakaram</p>
+                <span class="menu-arrow">↗</span>
+            </div>
+
+        </div>
+
+        <div class="menu-footer">
+            <p>VAIRĀK PAR MŪSU ĒDIENKARTI</p>
+            <a href="#contact">SAZINIES AR MUMS →</a>
+        </div>
+
+    </section>
+
+    <section class="gallery-section" id="gallery">
+        <div class="gallery-heading">
+            <div>
+                <span class="section-label">BUZZING GRILBĀRS</span>
+
+                <h2>
+                    VAKARI, KO
+                    <span>ATCERĒTIES</span>
+                </h2>
+            </div>
+            <p>
+                Ēdiens, dzērieni un atmosfēra
+                Rīgas vecpilsētā
+            </p>
+        </div>
+
+        <div class="gallery-grid">
+            <div class="gallery-large">
+                <img src="{{ url_for('static', filename='images/hero.jpg') }}"
+                     alt="Buzzing Grilbārs">
+            </div>
+
+            <div class="gallery-small">
+                <img src="{{ url_for('static', filename='images/hero.jpg') }}"
+                     alt="Buzzing Grilbārs">
+            </div>
+
+            <div class="gallery-small gallery-dark">
+                <div>
+                    <span>BUZZING</span>
+                    <p>RĪGA · VECPILSĒTA</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="events-section" id="events">
+        <div class="events-heading">
+            <div>
+                <span class="section-label">NOTIKUMI BUZZING</span>
+                <h2>
+                    VAKARI, KAS
+                    <span>NEBEIDZAS</span>
+                </h2>
+            </div>
+            <p>
+                Laba atmosfēra, lieliska kompānija
+                un neaizmistami vakari.
+            </p>
+        </div>
+        <div class="events-grid">
+            <article class="event-card">
+                <div class="event-image event-image-one">
+                    <span>01</span>
+                </div>
+
+                <div class="event-info">
+                    <span class="event-kategory">ATMOSFĒRA</span>
+                    <h3>Vakari Buzzing</h3>
+                    <p>
+                        Atklāj vietu, kur baudīt ēdienu,
+                        dzērienus un labu kompāniju.
+                    </p>
+                </div>
+            </article>
+            <article class="event-card">
+                <div class="event-image event-image-two">
+                    <span>02</span>
+                </div>
+
+                <div class="event-info">
+                    <span class="event-category">KOMPĀNIJA</span>
+                    <h3>Īpaši mirkļi</h3>
+                    <p>
+                        Satiecies ar draugiem un
+                        izbaudi vakaru Rīgas centrā
+                    </p>
+                </div>
+            </article>
+
+            <article class="event-card">
+                <div class="event-image event-image-three">
+                    <span>03</span>
+                </div>
+
+                <div class="event-info">
+                    <span class="event-category">PASĀKUMI</span>
+                    <h3>Tavs nākamais vakars</h3>
+                    <p>
+                        Sazinies ar mums, lai noskaidrotu
+                        par iespējām un pasākumiem.
+                    </p>
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+
+    <section class="contact-section" id="contact">
+        <div class="contact-content">
+            <div class="contact-info">
+                <span class="section-label">ATRAST MŪS</span>
+                <h2>
+                    TIEKAMIES
+                    <span>BUZZING</span>
+                </h2>
+                <p class="contact-description">
+                    Rīgas vecpilsētas atmosfēra,
+                    labs ēdiens un vakari,
+                    kurus gribas atkārtot.
+                </p>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <span>ADRESE</span>
+                        <p>Kaļķu iela 11, Rīga</p>
+                    </div>
+                    <div class="contact-item">
+                        <span>TĀLRUNIS</span>
+                        <p>
+                            <a href="tel:+37126379778">
+                                +371 26 379 778
+                            </a>
+                        </p>
+                    </div>
+                    <div class="contact-item">
+                        <span>REZERVĀCIJAS</span>
+                        <p>
+                            <a href="#contact">
+                                Rezervē galdiņu
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <div class="reservation-card">
+                <span class="reservation-label">
+                    REZERVĀCIJA
+                </span>
+                <h3>
+                    PLĀNO SAVU
+                    <span>VAKARU</span>
+                </h3>
+                <p>
+                    Sazinies ar mums, lai rezervētu
+                    galdiņu un uzzinātu vairāk
+                </p>
+                <a href="tel:+37126379778"
+                    class="reservation-button">
+                    ZVANĪT UN REZERVĒT →
+                </a>
+            </div>
+        </div>
+    </section>
+
+<footer class="footer">
+    <div class="footer-top">
+        <div class="footer-brand">
+            <a href="#" class="logo">
+                BUZZING<span>.</span>
+            </a>
+            <p>Rīgas vecpilsētas vieta labam ēdienam,
+                dzērieniem un vakariem.
+            </p>
+        </div>
+        <div class="footer-links">
+            <div>
+                <span>IZVĒLNE</span>
+                <a href="#about">Par mums</a>
+                <a href="#menu">Ēdienkarte</a>
+                <a href="#events">Pasākumi</a>
+                <a href="#contact">Kontakti</a>
+            </div>
+            <div>
+                <span>KONTAKTI</span>
+                <a href="tel:+37126379778">
+                    +371 26 379 778
+                </a>
+
+                <a href="#contact">
+                    Kaļķu iela 11, Rīga
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 BUZZING GRILBĀRS
+        </p>
+
+        <p>
+            RĪGA · VECPILSĒTA
+        </p>
+
+    </div>
+
+</footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

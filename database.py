@@ -34,3 +34,20 @@ def get_menu_items():
     items = conn.execute("SELECT * FROM menu_items WHERE is_available = 1").fetchall()
     conn.close()
     return items
+
+def seed_menu_if_empty():
+    conn = get_db_connection()
+    count = conn.execute("SELECT COUNT(*) FROM menu_items").fetchone()[0]
+
+    if count == 0:
+        starter_items = [
+            ("Burgers", "Liellopa burgers ar frī kartupeļiem", 12.5, "ĒDIENS"),
+            ("Grillēta vistas fileja", "Ar sezonas dārzeņiem", 11.0, "GRILS"),
+            ("Limonāde", "Mājas limonāde ar piparmētru", 4.5, "DZĒRIENI")
+        ]
+        conn.executemany(
+            "INSERT INTO menu_items (name, description, price, category) VALUES (?, ?, ?, ?)",
+            starter_items
+        )
+        conn.commit()
+        conn.close()

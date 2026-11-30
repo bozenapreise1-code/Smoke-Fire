@@ -1,8 +1,10 @@
 from flask import Flask, render_template
-from database import init_db, get_menu_items
+from database import init_db, get_menu_items, seed_menu_if_empty
 
 app = Flask(__name__)
+
 init_db()
+seed_menu_if_empty()
 
 
 @app.route('/')

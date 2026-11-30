@@ -25,7 +25,7 @@
 
             <div class="nav-links">
                 <a href="#about">PAR MUMS</a>
-                <a href="#menu">ĒDIENKARTE</a>
+                <a href="{{ url_for('menu') }}>ĒDIENKARTE</a>
                 <a href="#events">PASĀKUMI</a>
                 <a href="#contact">KONTAKTI</a>
             </div>
@@ -139,12 +139,12 @@
                 <span class="menu-arrow">↗</span>
             </div>
 
-            <div class="menu-card">
+            <a href="{{ url_for('menu') }}" class="menu-card">
                 <span class="menu-number">02</span>
                 <h3>ĒDIENS</h3>
                 <p>Ēdieni, ko baudīt kopa ar draugiem</p>
                 <span class="menu-arrow">↗</span>
-            </div>
+            </a>
 
             <div class="menu-card">
                 <span class="menu-number">03</span>
@@ -154,6 +154,7 @@
             </div>
 
         </div>
+
 
         <div class="menu-footer">
             <p>VAIRĀK PAR MŪSU ĒDIENKARTI</p>
@@ -219,7 +220,7 @@
                 </div>
 
                 <div class="event-info">
-                    <span class="event-kategory">ATMOSFĒRA</span>
+                    <span class="event-category">ATMOSFĒRA</span>
                     <h3>Vakari Buzzing</h3>
                     <p>
                         Atklāj vietu, kur baudīt ēdienu,

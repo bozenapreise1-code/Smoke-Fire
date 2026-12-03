@@ -6,10 +6,10 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Buzzing Grilbārs | Rīga</title>
+    <title>Smoke &amp; Fire Grilbārs | Rīga</title>
 
     <meta name="description"
-          content="Buzzing Grilbārs Rīgas vecpilsētā. Ēdiens, dzērieni un lieliski vakari">
+          content="Smoke &amp; Fire Grilbārs Rīgas vecpilsētā. Ēdiens, dzērieni un lieliski vakari">
     <link rel="stylesheet"
           href="{{ url_for('static', filename='style.css') }}">
 </head>
@@ -20,7 +20,7 @@
         <nav class="navbar">
 
             <a href="#" class="logo">
-                BUZZING<span>.</span>
+                SMOKE &amp; FIRE<span>.</span>
             </a>
 
             <div class="nav-links">
@@ -36,7 +36,7 @@
                 <span>/</span>
             </button>
 
-            <a href="#contact" class="nav-button">
+            <a href="{{ url_for('reserve') }}">
                 REZERVĒ GALDIŅU
             </a>
         </nav>
@@ -89,7 +89,7 @@
         <div class="about-content">
 
             <div class="about-label">
-                PAR BUZZING
+                PAR SMOKE &amp; FIRE
             </div>
 
             <h2>
@@ -99,7 +99,7 @@
 
             <p>
                 Vieta, kur satiekas laba atmosfēra,
-                ēdiens un cilvēki. Atklāj Buzzing
+                ēdiens un cilvēki. Atklāj Smoke &amp; Fire
                 un izbaudi savu vakaru Rīgas vecpilsētā.
             </p>
 
@@ -109,7 +109,7 @@
         </div>
 
         <div class="about-decoration">
-            <span>BUZZING</span>
+            <span>SMOKE &amp; FIRE</span>
             <p>RĪGA ・ VECPILSĒTA </p>
         </div>
 
@@ -132,26 +132,26 @@
 
         <div class="menu-grid">
 
-            <div class="menu-card">
+            <a href="{{ url_for('menu', category='GRILS') }}" class="menu-card">
                 <span class="menu-number">01</span>
                 <h3>GRILS</h3>
                 <p>Grillēti ēdieni un īpašas garšas.</p>
                 <span class="menu-arrow">↗</span>
-            </div>
+            </a>
 
-            <a href="{{ url_for('menu') }}" class="menu-card">
+            <a href="{{ url_for('menu', category='ĒDIENS') }}" class="menu-card">
                 <span class="menu-number">02</span>
                 <h3>ĒDIENS</h3>
                 <p>Ēdieni, ko baudīt kopa ar draugiem</p>
                 <span class="menu-arrow">↗</span>
             </a>
 
-            <div class="menu-card">
+            <a href="{{ url_for('menu', category='DZĒRIENI') }}" class="menu-card">
                 <span class="menu-number">03</span>
                 <h3>DZĒRIENI</h3>
                 <p>Dzērieni labam vakaram</p>
                 <span class="menu-arrow">↗</span>
-            </div>
+            </a>
 
         </div>
 
@@ -166,7 +166,7 @@
     <section class="gallery-section" id="gallery">
         <div class="gallery-heading">
             <div>
-                <span class="section-label">BUZZING GRILBĀRS</span>
+                <span class="section-label">SMOKE &amp; FIRE GRILBĀRS</span>
 
                 <h2>
                     VAKARI, KO
@@ -182,17 +182,17 @@
         <div class="gallery-grid">
             <div class="gallery-large">
                 <img src="{{ url_for('static', filename='images/hero.jpg') }}"
-                     alt="Buzzing Grilbārs">
+                     alt="Smoke &amp; Fire Grilbārs">
             </div>
 
             <div class="gallery-small">
                 <img src="{{ url_for('static', filename='images/hero.jpg') }}"
-                     alt="Buzzing Grilbārs">
+                     alt="Smoke &amp; Fire Grilbārs">
             </div>
 
             <div class="gallery-small gallery-dark">
                 <div>
-                    <span>BUZZING</span>
+                    <span>SMOKE &amp; FIRE</span>
                     <p>RĪGA · VECPILSĒTA</p>
                 </div>
             </div>
@@ -202,7 +202,7 @@
     <section class="events-section" id="events">
         <div class="events-heading">
             <div>
-                <span class="section-label">NOTIKUMI BUZZING</span>
+                <span class="section-label">NOTIKUMI SMOKE &amp; FIRE</span>
                 <h2>
                     VAKARI, KAS
                     <span>NEBEIDZAS</span>
@@ -221,7 +221,7 @@
 
                 <div class="event-info">
                     <span class="event-category">ATMOSFĒRA</span>
-                    <h3>Vakari Buzzing</h3>
+                    <h3>Vakari Smoke &amp; Fire</h3>
                     <p>
                         Atklāj vietu, kur baudīt ēdienu,
                         dzērienus un labu kompāniju.
@@ -268,7 +268,7 @@
                 <span class="section-label">ATRAST MŪS</span>
                 <h2>
                     TIEKAMIES
-                    <span>BUZZING</span>
+                    <span>SMOKE &amp; FIRE</span>
                 </h2>
                 <p class="contact-description">
                     Rīgas vecpilsētas atmosfēra,
@@ -278,20 +278,20 @@
                 <div class="contact-details">
                     <div class="contact-item">
                         <span>ADRESE</span>
-                        <p>Kaļķu iela 11, Rīga</p>
+                        <p>Brīvības iela 1, Rīga</p>
                     </div>
                     <div class="contact-item">
                         <span>TĀLRUNIS</span>
                         <p>
-                            <a href="tel:+37126379778">
-                                +371 26 379 778
+                            <a href="tel:tel: +371 20000000">
+                                +371 20000000
                             </a>
                         </p>
                     </div>
                     <div class="contact-item">
                         <span>REZERVĀCIJAS</span>
                         <p>
-                            <a href="#contact">
+                            <a href="{{ url_for('reserve') }}">
                                 Rezervē galdiņu
                             </a>
                         </p>
@@ -310,9 +310,9 @@
                     Sazinies ar mums, lai rezervētu
                     galdiņu un uzzinātu vairāk
                 </p>
-                <a href="tel:+37126379778"
+                <a href="{{ url_for('reserve') }}"
                     class="reservation-button">
-                    ZVANĪT UN REZERVĒT →
+                     REZERVĒT GALDIŅU →
                 </a>
             </div>
         </div>
@@ -322,7 +322,7 @@
     <div class="footer-top">
         <div class="footer-brand">
             <a href="#" class="logo">
-                BUZZING<span>.</span>
+                SMOKE &amp; FIRE<span>.</span>
             </a>
             <p>Rīgas vecpilsētas vieta labam ēdienam,
                 dzērieniem un vakariem.
@@ -338,12 +338,12 @@
             </div>
             <div>
                 <span>KONTAKTI</span>
-                <a href="tel:+37126379778">
-                    +371 26 379 778
+                <a href="tel:tel: +371 20000000">
+                    +371 20000000
                 </a>
 
                 <a href="#contact">
-                    Kaļķu iela 11, Rīga
+                    Brīvības iela 1, Rīga
                 </a>
             </div>
 
@@ -354,7 +354,7 @@
     <div class="footer-bottom">
 
         <p>
-            © 2026 BUZZING GRILBĀRS
+            © 2026 SMOKE &amp; FIRE GRILBĀRS
         </p>
 
         <p>

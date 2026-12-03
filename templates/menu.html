@@ -3,20 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ēdienkarte | Buzzing Grilbārs</title>
+    <title>Ēdienkarte | Smoke &amp; Fire Grilbārs</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <a href="{{ url_for('home') }}">⬅︎ ATPAKAĻ</a>
+    <main class="menu-page">
+        <a href="{{ url_for('home') }}" class="back-link">⇦ ATPAKAĻ</a>
 
-    <h1>ĒDIENKARTE</h1>
+        <span class="section-label">SMOKE &amp; FIRE</span>
+        <h1>ĒDIENKARTE</h1>
 
-    {% for item in items %}
-      <div class="menu-item">
-          <h3>{{ item["name"] }}</h3>
-          <p>{{ item["description"] }}</p>
-          <span>{{ item["price"] }} €</span>
-      </div>
-    {% endfor %}
+        <nav class="category-nav">
+            <a href="{{ url_for('menu') }}" class="{% if not category %}active{% endif %}">VISI</a>
+            <a href="{{ url_for('menu', category='GRILS') }}" class="{% if category == 'GRILS' %}active{% endif %}">GRILS</a>
+            <a href="{{ url_for('menu', category='ĒDIENS') }}" class="{% if category == 'ĒDIENS' %}active{% endif %}">ĒDIENS</a>
+            <a href="{{ url_for('menu', category='DZĒRIENI') }}" class="{% if category == 'DZĒRIENI' %}active{% endif %}">DZĒRIENI</a>
+        </nav>
+
+        <div class="menu-list">
+            {% for item in items %}
+                <div class="menu-row">
+                    <div class="menu-row-top">
+                        <h3>{{ item["name"] }}</h3>
+                        <span class="manu-price">{{ "%.2f"|format(item["price"]) }} €</span>
+                    </div>
+                    <p>{{ item["description"] }}</p>
+                </div>
+            {% else %}
+                <p class="menu-empty">Šajā kategorijā pagaidām nav ēdienu</p>\
+            {% endfor %}
+        </div>
+    </main>
 </body>
 </html>

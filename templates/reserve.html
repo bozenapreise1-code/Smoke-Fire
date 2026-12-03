@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rezervācija | Smoke &amp; Fire Grilbārs</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="reserve-page">
+        <a href="{{ url_for('home') }}" class="back-link">⇦ ATPAKAĻ</a>
+
+        <span class="section-label">REZERVĀCIJA</span>
+        <h1>REZERVĒ GALDIŅU</h1>
+
+        <p class="demo-notice">DEMO VERSIJA. Lūdzu, neievadi īstus personas datus.</p>
+
+        {% if success %}
+            <div class="reserve-success">
+                <h2>PALDIES!</h2>
+                <p>Tava rezervācija ir saņemta.</p>
+                <a href="{{ url_for('home') }}" class="reservation-button">UZ SĀKUMLAPU ⇨</a>
+            </div>
+        {% else %}
+            {% if error %}
+                <p class="reserve-error">{{ error }}</p>
+            {% endif %}
+
+            <form method="post" class="reserve-form">
+                <div class="form-field">
+                    <labeL for="name">VĀRDS</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-field">
+                    <label for="phone">TĀLRUNIS</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-field">
+                        <label for="date">DATUMS</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    <div class="form-field">
+                    <label for="time">LAIKS</label>
+                    <input type="time" id="time" name="time" required>
+                    </div>
+                </div>
+
+                <div class="form-field">
+                    <label for="guests">VIESU SKAITS</label>
+                    <input type="number" id="guests" name="guests" min="1" max="12" required>
+                </div>
+
+                <button type="submit">NOSŪTĪT REZERVĀCIJU ⇨</button>
+            </form>
+        {% endif %}
+    </main>
+</body>
+</html>

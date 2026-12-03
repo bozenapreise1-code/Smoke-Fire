@@ -17,6 +17,18 @@ def init_db():
             is_available INTEGER NOT NULL DEFAULT 1
         )
     """)
+    conn.execute("""
+            CREATE TABLE IF NOT EXISTS reservations (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                phone TEXT NOT NULL,
+                reservation_date TEXT NOT NULL,
+                reservation_time TEXT NOT NULL,
+                guests INTEGER NOT NULL,
+                status TEXT NOT NULL DEFAULT 'new',
+                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
     conn.commit()
     conn.close()
 
@@ -29,9 +41,15 @@ def add_menu_item(name, description, price, category):
     conn.commit()
     conn.close()
 
-def get_menu_items():
+def get_menu_items(category=None):
     conn = get_db_connection()
-    items = conn.execute("SELECT * FROM menu_items WHERE is_available = 1").fetchall()
+    if category:
+        items = conn.execute("SELECT * FROM menu_items WHERE is_available = 1 AND category = ?",
+                             (category,)
+                             ).fetchall()
+    else:
+        items = conn.execute("SELECT * FROM menu_items WHERE is_available = 1"
+                             ).fetchall()
     conn.close()
     return items
 
@@ -51,3 +69,12 @@ def seed_menu_if_empty():
         )
         conn.commit()
         conn.close()
+
+def add_reservation(name, phone, reservation_date, reservation_time, guests):
+    conn = get_db_connection()
+    conn.execute(
+        "INSERT INTO reservations (name, phone, reservation_date, reservation_time, guests) VALUES (?, ?, ?, ?, ?)",
+        (name, phone, reservation_date, reservation_time, guests)
+    )
+    conn.commit()
+    conn.close()

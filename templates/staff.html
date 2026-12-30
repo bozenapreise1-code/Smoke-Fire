@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REZERVĀCIJAS | Smoke&amp; Fire Grilbārs</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="reserve-page">
+        <a href="{{ url_for('logout') }}" class="back-link">IZIET ⇨</a>
+
+        <span class="section-label">DARBINIEKIEM</span>
+        <h1>REZERVĀCIJAS</h1>
+
+        <p>Sveiki, {{ username }}!</p>
+        {% for r in reservations %}
+        <div class="booking">
+            <h3>{{ r.reservation_date }} · {{ r.reservation_time }}</h3>
+            <p>{{ r.name }} · {{ r.phone }} · Viesi: {{ r.guests }}</p>
+
+            {% if r.status == 'cancelled' %}
+                <p class="booking-cancelled">ATCELTA</p>
+            {% else %}
+                <button type="button" onclick="this.nextElementSibling.showModal()">ATCELT</button>
+
+                <dialog class="cancel-dialog">
+                    <h2>ATCELT REZERVĀCIJU?</h2>
+                    <p>{{ r.name }} · {{ r.reservation_date }} · {{ r.reservation_time }}</p>
+                    <form method="post" action="{{ url_for('cancel', reservation_id=r.id) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <button type="button" class="dialog-back" onclick="this.closest('dialog').close()">NĒ</button>
+                        <button type="submit">JĀ, ATCELT</button>
+                    </form>
+                </dialog>
+            {% endif %}
+        </div>
+    {% else %}
+        <p>Nav gaidāmu rezervāciju.</p>
+    {% endfor %}
+    </main>
+
+</body>
+</html>

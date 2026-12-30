@@ -27,6 +27,7 @@
             {% endif %}
 
             <form method="post" class="reserve-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                 <div class="form-field">
                     <labeL for="name">VĀRDS</label>
                     <input type="text" id="name" name="name" required>

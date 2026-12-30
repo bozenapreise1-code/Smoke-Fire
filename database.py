@@ -117,3 +117,22 @@ def get_staff(username):
     ).fetchone()
     conn.close()
     return staff
+
+def get_reservations(from_date):
+    conn = get_db_connection()
+    reservations = conn.execute("""
+        SELECT * FROM reservations
+        WHERE reservation_date >= ?
+        ORDER BY reservation_date, reservation_time
+    """, (from_date,)).fetchall()
+    conn.close()
+    return reservations
+
+def cancel_reservation(reservation_id):
+    conn = get_db_connection()
+    conn.execute(
+        "UPDATE reservations SET status = 'cancelled' WHERE id = ?",
+        (reservation_id,)
+    )
+    conn.commit()
+    conn.close()

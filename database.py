@@ -29,6 +29,13 @@ def init_db():
                 created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
             )
         """)
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS staff (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT UNIQUE NOT NULL,
+            password_hash TEXT NOT NULL
+        )
+    """)
     conn.commit()
     conn.close()
 
@@ -92,3 +99,21 @@ def is_fully_booked(reservation_date, reservation_time):
     """, (reservation_date, reservation_time)).fetchone()[0]
     conn.close()
     return booked >= TABLE_COUNT
+
+def add_staff(username, password_hash):
+    conn = get_db_connection()
+    conn.execute(
+        "INSERT INTO staff (username, password_hash) VALUES (?, ?)",
+        (username, password_hash)
+    )
+    conn.commit()
+    conn.close()
+
+def get_staff(username):
+    conn = get_db_connection()
+    staff = conn.execute(
+        "SELECT * FROM staff WHERE username = ?",
+        (username,)
+    ).fetchone()
+    conn.close()
+    return staff

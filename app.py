@@ -1,13 +1,21 @@
-from unicodedata import category
 
 from flask import Flask, render_template, request, redirect, url_for
-from database import init_db, get_menu_items, seed_menu_if_empty, add_reservation
+from database import init_db, get_menu_items, seed_menu_if_empty, add_reservation, is_fully_booked
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 app = Flask(__name__)
 
 init_db()
 seed_menu_if_empty()
 
+def is_in_future(date, time):
+    try:
+        booking = datetime.strptime(date + " " + time, "%Y-%m-%d %H:%M")
+    except ValueError:
+        return False
+    now = datetime.now(ZoneInfo("Europe/Riga")).replace(tzinfo=None)
+    return booking > now
 
 @app.route('/')
 def home ():
@@ -35,6 +43,10 @@ def reserve():
             error = "Lūdzu, aizpildi visus laukus."
         elif not 1 <= int(guests) <= 12:
             error = "Viesu skaitam jābūt no 1 līdz 12."
+        elif not is_in_future(date, time):
+            error = "Lūdzu izvēlies datumu un laiku nākotnē."
+        elif is_fully_booked(date, time):
+            error = "Šajā laikā visi galdiņi ir aizņemti. Lūdzu, izvēlies citu laiku."
         else:
             add_reservation(name, phone, date, time, int(guests))
             return redirect(url_for('reserve', success=1))

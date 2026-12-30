@@ -78,3 +78,17 @@ def add_reservation(name, phone, reservation_date, reservation_time, guests):
     )
     conn.commit()
     conn.close()
+
+TABLE_COUNT = 5
+def is_fully_booked(reservation_date, reservation_time):
+    conn = get_db_connection()
+    booked = conn.execute("""
+        SELECT COUNT(*) FROM reservations
+        WHERE status != 'cancelled'
+        AND ABS(
+            strftime('%s', reservation_date || ' ' || reservation_time)
+            - strftime('%s', ? || ' ' || ?)
+        ) <7200
+    """, (reservation_date, reservation_time)).fetchone()[0]
+    conn.close()
+    return booked >= TABLE_COUNT

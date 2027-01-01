@@ -1,15 +1,55 @@
+import os
 import sqlite3
+from datetime import datetime, timedelta
+
+import psycopg
+from psycopg.rows import dict_row
+
+DATABASE_URL = os.environ.get("DATABASE_URL")
+TABLE_COUNT = 5
+
 
 def get_db_connection():
+    if DATABASE_URL:
+        return psycopg.connect(DATABASE_URL, row_factory=dict_row)
+
     conn = sqlite3.connect('database.db')
     conn.row_factory = sqlite3.Row
     return conn
 
-def init_db():
+
+def read(sql, values=()):
+    if DATABASE_URL:
+        sql = sql.replace("?", "%s")
+
     conn = get_db_connection()
-    conn.execute("""
+    try:
+        return conn.execute(sql, values).fetchall()
+    finally:
+        conn.close()
+
+
+def write(sql, values=()):
+    if DATABASE_URL:
+        sql = sql.replace("?", "%s")
+
+    conn = get_db_connection()
+    try:
+        conn.execute(sql, values)
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def init_db():
+    if DATABASE_URL:
+        id_column = "id SERIAL PRIMARY KEY"
+    else:
+        id_column = "id INTEGER PRIMARY KEY AUTOINCREMENT"
+
+    write(f"""
         CREATE TABLE IF NOT EXISTS menu_items (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            {id_column},
             name TEXT NOT NULL,
             description TEXT,
             price REAL NOT NULL,
@@ -17,122 +57,97 @@ def init_db():
             is_available INTEGER NOT NULL DEFAULT 1
         )
     """)
-    conn.execute("""
-            CREATE TABLE IF NOT EXISTS reservations (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                name TEXT NOT NULL,
-                phone TEXT NOT NULL,
-                reservation_date TEXT NOT NULL,
-                reservation_time TEXT NOT NULL,
-                guests INTEGER NOT NULL,
-                status TEXT NOT NULL DEFAULT 'new',
-                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-            )
-        """)
-    conn.execute("""
+    write(f"""
+        CREATE TABLE IF NOT EXISTS reservations (
+            {id_column},
+            name TEXT NOT NULL,
+            phone TEXT NOT NULL,
+            reservation_date TEXT NOT NULL,
+            reservation_time TEXT NOT NULL,
+            guests INTEGER NOT NULL,
+            status TEXT NOT NULL DEFAULT 'new',
+            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+    write(f"""
         CREATE TABLE IF NOT EXISTS staff (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            {id_column},
             username TEXT UNIQUE NOT NULL,
             password_hash TEXT NOT NULL
         )
     """)
-    conn.commit()
-    conn.close()
+
 
 def add_menu_item(name, description, price, category):
-    conn = get_db_connection()
-    conn.execute(
+    write(
         "INSERT INTO menu_items (name, description, price, category) VALUES (?, ?, ?, ?)",
         (name, description, price, category)
     )
-    conn.commit()
-    conn.close()
+
 
 def get_menu_items(category=None):
-    conn = get_db_connection()
     if category:
-        items = conn.execute("SELECT * FROM menu_items WHERE is_available = 1 AND category = ?",
-                             (category,)
-                             ).fetchall()
-    else:
-        items = conn.execute("SELECT * FROM menu_items WHERE is_available = 1"
-                             ).fetchall()
-    conn.close()
-    return items
+        return read(
+            "SELECT * FROM menu_items WHERE is_available = 1 AND category = ? ORDER BY id",
+            (category,)
+        )
+
+    return read("SELECT * FROM menu_items WHERE is_available = 1 ORDER BY id")
+
 
 def seed_menu_if_empty():
-    conn = get_db_connection()
-    count = conn.execute("SELECT COUNT(*) FROM menu_items").fetchone()[0]
+    if read("SELECT id FROM menu_items LIMIT 1"):
+        return
 
-    if count == 0:
-        starter_items = [
-            ("Burgers", "Liellopa burgers ar frī kartupeļiem", 12.5, "ĒDIENS"),
-            ("Grillēta vistas fileja", "Ar sezonas dārzeņiem", 11.0, "GRILS"),
-            ("Limonāde", "Mājas limonāde ar piparmētru", 4.5, "DZĒRIENI")
-        ]
-        conn.executemany(
-            "INSERT INTO menu_items (name, description, price, category) VALUES (?, ?, ?, ?)",
-            starter_items
-        )
-        conn.commit()
-        conn.close()
+    add_menu_item("Burgers", "Liellopa burgers ar frī kartupeļiem", 12.5, "ĒDIENS")
+    add_menu_item("Grillēta vistas fileja", "Ar sezonas dārzeņiem", 11.0, "GRILS")
+    add_menu_item("Limonāde", "Mājas limonāde ar piparmētru", 4.5, "DZĒRIENI")
+
 
 def add_reservation(name, phone, reservation_date, reservation_time, guests):
-    conn = get_db_connection()
-    conn.execute(
+    write(
         "INSERT INTO reservations (name, phone, reservation_date, reservation_time, guests) VALUES (?, ?, ?, ?, ?)",
         (name, phone, reservation_date, reservation_time, guests)
     )
-    conn.commit()
-    conn.close()
 
-TABLE_COUNT = 5
+
 def is_fully_booked(reservation_date, reservation_time):
-    conn = get_db_connection()
-    booked = conn.execute("""
-        SELECT COUNT(*) FROM reservations
+    start = datetime.strptime(reservation_date + " " + reservation_time, "%Y-%m-%d %H:%M")
+    two_hours_before = (start - timedelta(hours=2)).strftime("%Y-%m-%d %H:%M")
+    two_hours_after = (start + timedelta(hours=2)).strftime("%Y-%m-%d %H:%M")
+
+    booked = read("""
+        SELECT id FROM reservations
         WHERE status != 'cancelled'
-        AND ABS(
-            strftime('%s', reservation_date || ' ' || reservation_time)
-            - strftime('%s', ? || ' ' || ?)
-        ) <7200
-    """, (reservation_date, reservation_time)).fetchone()[0]
-    conn.close()
-    return booked >= TABLE_COUNT
+        AND reservation_date || ' ' || reservation_time > ?
+        AND reservation_date || ' ' || reservation_time < ?
+    """, (two_hours_before, two_hours_after))
 
-def add_staff(username, password_hash):
-    conn = get_db_connection()
-    conn.execute(
-        "INSERT INTO staff (username, password_hash) VALUES (?, ?)",
-        (username, password_hash)
-    )
-    conn.commit()
-    conn.close()
+    return len(booked) >= TABLE_COUNT
 
-def get_staff(username):
-    conn = get_db_connection()
-    staff = conn.execute(
-        "SELECT * FROM staff WHERE username = ?",
-        (username,)
-    ).fetchone()
-    conn.close()
-    return staff
 
 def get_reservations(from_date):
-    conn = get_db_connection()
-    reservations = conn.execute("""
+    return read("""
         SELECT * FROM reservations
         WHERE reservation_date >= ?
         ORDER BY reservation_date, reservation_time
-    """, (from_date,)).fetchall()
-    conn.close()
-    return reservations
+    """, (from_date,))
+
 
 def cancel_reservation(reservation_id):
-    conn = get_db_connection()
-    conn.execute(
+    write(
         "UPDATE reservations SET status = 'cancelled' WHERE id = ?",
         (reservation_id,)
     )
-    conn.commit()
-    conn.close()
+
+
+def add_staff(username, password_hash):
+    write(
+        "INSERT INTO staff (username, password_hash) VALUES (?, ?)",
+        (username, password_hash)
+    )
+
+
+def get_staff(username):
+    staff = read("SELECT * FROM staff WHERE username = ?", (username,))
+    return staff[0] if staff else None
